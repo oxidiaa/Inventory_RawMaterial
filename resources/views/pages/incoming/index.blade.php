@@ -1,0 +1,91 @@
+@extends('layouts.app')
+
+@section('page_title', 'Kedatangan Item Raw Material')
+
+@section('content')
+<div class="row align-items-center mb-4">
+    <div class="col-md-6"><h4 class="mb-0">Incoming Stock Registration</h4></div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 sticky-top" style="top: 80px; z-index: 100;">
+            <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
+                <i data-feather="maximize" class="me-2 text-primary"></i> <h6 class="m-0 font-weight-bold text-dark">Scan Barcode</h6>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ route('incoming.store') }}" method="POST">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="barcode" class="form-label fw-bold">Scan Barcode</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i data-feather="camera"></i></span>
+                            <input type="text" name="barcode" id="barcode" class="form-control border-start-0 ps-0" placeholder="Scan or type barcode" required autofocus>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label fw-bold">Quantity Arrived</label>
+                        <input type="number" name="quantity" id="quantity" class="form-control" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="batch_number" class="form-label fw-bold small text-muted">Batch Number (Optional)</label>
+                        <input type="text" name="batch_number" id="batch_number" class="form-control" placeholder="e.g. B-2026-X">
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary d-flex align-items-center justify-content-center gap-2">
+                            <i data-feather="plus-circle" style="width: 18px; height: 18px;"></i> Add to Stock
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h6 class="m-0 font-weight-bold text-dark"><i data-feather="list" class="me-2 text-primary"></i> Recent Incoming Logs</h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Item Name</th>
+                                <th>Barcode</th>
+                                <th>Quantity</th>
+                                <th>Batch</th>
+                                <th class="pe-4">Arrival Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($incomes as $income)
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm rounded-circle bg-light p-2 me-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                                                <i data-feather="box" class="text-primary" style="width: 16px; height: 16px;"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-dark font-weight-bold">{{ $income->material->item_name }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><code>{{ $income->barcode }}</code></td>
+                                    <td><span class="badge bg-light text-primary border px-2 py-1">+ {{ $income->quantity }} {{ $income->material->unit }}</span></td>
+                                    <td class="text-muted small">{{ $income->batch_number ?? '-' }}</td>
+                                    <td class="pe-4 text-muted small">{{ \Carbon\Carbon::parse($income->arrival_date)->format('d M Y H:i') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-muted">No incoming transactions recorded today.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
