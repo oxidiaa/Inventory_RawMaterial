@@ -10,12 +10,12 @@ class MaterialController extends Controller
     public function index()
     {
         $materials = Material::all();
-        return view('pages.material.index', compact('materials'));
+        return view('pages.material-index', compact('materials'));
     }
 
     public function create()
     {
-        return view('pages.material.create');
+        return view('pages.material-create');
     }
 
     public function store(Request $request)

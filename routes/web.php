@@ -17,12 +17,18 @@ Route::prefix('materials')->name('materials.')->group(function () {
 
 Route::prefix('incoming')->name('incoming.')->group(function () {
     Route::get('/', [IncomingController::class, 'index'])->name('index');
+    Route::get('/external', [IncomingController::class, 'external'])->name('external');
     Route::post('/store', [IncomingController::class, 'store'])->name('store');
 });
+
+Route::get('/racking', [IncomingController::class, 'racking'])->name('racking.index');
 
 Route::prefix('outgoing')->name('outgoing.')->group(function () {
     Route::get('/', [OutgoingController::class, 'index'])->name('index');
     Route::post('/store', [OutgoingController::class, 'store'])->name('store');
 });
 
-Route::get('/inventory', [InventoryController::class, 'control'])->name('inventory.control');
+Route::prefix('reports')->name('reports.')->group(function () {
+    Route::get('/production', [InventoryController::class, 'control'])->name('production');
+    Route::get('/k-means', [InventoryController::class, 'kmeans'])->name('kmeans');
+});

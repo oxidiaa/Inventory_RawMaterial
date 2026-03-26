@@ -3,11 +3,14 @@
 @section('page_title', 'Master Materials')
 
 @section('content')
-<div class="row items-center justify-between mb-4">
-    <div class="col-md-6"><h4 class="mb-0">Materials Register</h4></div>
-    <div class="col-md-6 text-end">
-        <a href="{{ route('materials.create') }}" class="btn btn-primary d-inline-flex align-items-center gap-2">
-            <i data-feather="plus-circle" style="width: 18px; height: 18px;"></i> Register New Item
+<div class="row align-items-center mb-4 g-3">
+    <div class="col-md-6">
+        <h4 class="mb-1 text-bold">Materials Master</h4>
+        <p class="text-muted small mb-0">Manage and track your raw material registration.</p>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <a href="{{ route('materials.create') }}" class="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm">
+            <i data-feather="plus" style="width: 18px; height: 18px;"></i> Register New Item
         </a>
     </div>
 </div>

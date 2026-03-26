@@ -3,32 +3,44 @@
 @section('page_title', 'Dashboard')
 
 @section('content')
-<div class="row">
-    <div class="col-md-4 mb-4">
-        <div class="card bg-white border-0 shadow-sm p-4 text-center">
-            <div class="display-5 text-primary mb-2 shadow-sm d-inline-block p-3 rounded-circle bg-light" style="width: 80px; height: 80px; margin: 0 auto; line-height: 48px;">
-                <i data-feather="package" style="width: 48px; height: 48px;"></i>
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-4 p-3 me-3 bg-primary-light text-primary">
+                    <i data-feather="package" style="width: 28px; height: 28px;"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-1 small text-uppercase fw-bold letter-spacing-1">Total Materials</h6>
+                    <h3 class="mb-0 text-bold">{{ $totalItems }}</h3>
+                </div>
             </div>
-            <h3 class="mb-1 text-dark">{{ $totalItems }}</h3>
-            <p class="text-muted text-uppercase small">Total Materials</p>
         </div>
     </div>
-    <div class="col-md-4 mb-4">
-        <div class="card bg-white border-0 shadow-sm p-4 text-center">
-            <div class="display-5 text-success mb-2 shadow-sm d-inline-block p-3 rounded-circle bg-light" style="width: 80px; height: 80px; margin: 0 auto; line-height: 48px;">
-                <i data-feather="database" style="width: 48px; height: 48px;"></i>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-4 p-3 me-3 bg-success-subtle text-success" style="background-color: rgba(25, 135, 84, 0.1);">
+                    <i data-feather="database" style="width: 28px; height: 28px;"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-1 small text-uppercase fw-bold letter-spacing-1">Current Stock</h6>
+                    <h3 class="mb-0 text-bold">{{ number_format($totalStock, 2) }}</h3>
+                </div>
             </div>
-            <h3 class="mb-1 text-dark">{{ $totalStock }}</h3>
-            <p class="text-muted text-uppercase small">Total Stock</p>
         </div>
     </div>
-    <div class="col-md-4 mb-4">
-        <div class="card bg-white border-0 shadow-sm p-4 text-center">
-            <div class="display-5 text-danger mb-2 shadow-sm d-inline-block p-3 rounded-circle bg-light" style="width: 80px; height: 80px; margin: 0 auto; line-height: 48px;">
-                <i data-feather="alert-triangle" style="width: 48px; height: 48px;"></i>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body d-flex align-items-center">
+                <div class="rounded-4 p-3 me-3 bg-danger-subtle text-danger" style="background-color: rgba(220, 53, 69, 0.1);">
+                    <i data-feather="alert-triangle" style="width: 28px; height: 28px;"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-1 small text-uppercase fw-bold letter-spacing-1">Low Stock Warning</h6>
+                    <h3 class="mb-0 text-bold">{{ $lowStockItems }}</h3>
+                </div>
             </div>
-            <h3 class="mb-1 text-dark">{{ $lowStockItems }}</h3>
-            <p class="text-muted text-uppercase small">Low Stock Warning</p>
         </div>
     </div>
 </div>

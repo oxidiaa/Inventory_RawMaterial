@@ -3,8 +3,11 @@
 @section('page_title', 'Kedatangan Item Raw Material')
 
 @section('content')
-<div class="row align-items-center mb-4">
-    <div class="col-md-6"><h4 class="mb-0">Incoming Stock Registration</h4></div>
+<div class="row align-items-center mb-4 g-3">
+    <div class="col-md-6">
+        <h4 class="mb-1 text-bold">Stock Control</h4>
+        <p class="text-muted small mb-0">Record and track incoming raw material shipments.</p>
+    </div>
 </div>
 
 <div class="row">

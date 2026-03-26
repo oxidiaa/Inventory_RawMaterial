@@ -12,7 +12,7 @@ class OutgoingController extends Controller
     public function index()
     {
         $outgoings = StockOutgoing::with('material')->latest()->take(10)->get();
-        return view('pages.outgoing.index', compact('outgoings'));
+        return view('pages.outgoing-index', compact('outgoings'));
     }
 
     public function store(Request $request)

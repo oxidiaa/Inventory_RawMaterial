@@ -3,8 +3,11 @@
 @section('page_title', 'Inventory Stock Control')
 
 @section('content')
-<div class="row items-center mb-4">
-    <div class="col-md-6"><h4 class="mb-0">Stock Monitoring</h4></div>
+<div class="row align-items-center mb-4 g-3">
+    <div class="col-md-6">
+        <h4 class="mb-1 text-bold">Production Report</h4>
+        <p class="text-muted small mb-0">Monitor real-time stock levels and material status.</p>
+    </div>
 </div>
 
 <div class="card shadow-sm border-0">

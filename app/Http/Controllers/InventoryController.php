@@ -21,12 +21,17 @@ class InventoryController extends Controller
         $recentIncomes = StockIncome::with('material')->latest()->take(5)->get();
         $recentOutgoings = StockOutgoing::with('material')->latest()->take(5)->get();
 
-        return view('welcome', compact('totalItems', 'totalStock', 'lowStockItems', 'recentIncomes', 'recentOutgoings'));
+        return view('pages.dashboard', compact('totalItems', 'totalStock', 'lowStockItems', 'recentIncomes', 'recentOutgoings'));
     }
 
     public function control()
     {
         $inventories = Inventory::with('material')->get();
-        return view('pages.inventory.control', compact('inventories'));
+        return view('pages.inventory-control', compact('inventories'));
+    }
+
+    public function kmeans()
+    {
+        return view('pages.report-kmeans');
     }
 }

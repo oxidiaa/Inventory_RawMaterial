@@ -12,7 +12,17 @@ class IncomingController extends Controller
     public function index()
     {
         $incomes = StockIncome::with('material')->latest()->take(10)->get();
-        return view('pages.incoming.index', compact('incomes'));
+        return view('pages.incoming-index', compact('incomes'));
+    }
+
+    public function external()
+    {
+        return view('pages.incoming-external');
+    }
+
+    public function racking()
+    {
+        return view('pages.racking-index');
     }
 
     public function store(Request $request)
